@@ -39,7 +39,7 @@ async function checkWeather(cityName, block) {
         }
 
         else if (data.weather[0].main === 'Smoke') {
-            weatherIcons.src = './resource/Smoke.png';
+            weatherIcons.src = './resource/smoke.png';
         }
 
         // 3. Update the content
@@ -65,7 +65,31 @@ async function weather(city) {
 
             // Update icons on last.html
             let mainIcon = document.querySelector('.icon img');
-            if (mainIcon) mainIcon.src = `./resource/${data.weather[0].main.toLowerCase()}.png`;
+            
+            console.log(data.weather[0].main)
+
+
+
+
+            if (data.weather[0].main === 'Clear') {
+                mainIcon.src = './resource/clear.png';
+            }
+            else if (data.weather[0].main === 'Clouds') {
+                mainIcon.src = './resource/clouds.png';
+            }
+            else if (data.weather[0].main === 'Rain') {
+                mainIcon.src = './resource/rain.png';
+            }
+            else if (data.weather[0].main === 'Drizzle') {
+                mainIcon.src = './resource/drizzle.png';
+            }
+            else if (data.weather[0].main === 'Mist') {
+                mainIcon.src = './resource/mist.png';
+            }
+
+            else if (data.weather[0].main === 'Smoke') {
+                mainIcon.src = './resource/Smoke.png';
+            }
 
             // Update details
             document.querySelector('.pressure').innerText = data.main.pressure + " hPa";
