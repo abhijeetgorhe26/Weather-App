@@ -21,6 +21,10 @@ async function checkWeather(cityName, block) {
         let weatherIcons = block.querySelector('.weather-icon');
 
 
+
+        // according to dry principle and kiss
+        // weathterName (--> clear, clouds = data.weather[0].main
+        // weatherIcons.src = './resource/${weatherName}.png'
         console.log(data.weather[0].main);
         if (data.weather[0].main === 'Clear') {
             weatherIcons.src = './resource/clear.png';
